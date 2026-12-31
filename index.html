@@ -1,0 +1,431 @@
+!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FLAXO SENSI WORLD</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+ background:#050000;
+ color:white;
+ font-family:Arial,sans-serif;
+ overflow-x:hidden;
+}
+
+body:before{
+ content:"";
+ position:fixed;
+ inset:0;
+ pointer-events:none;
+ border:3px solid red;
+ z-index:10;
+ box-shadow:inset 0 0 18px red;
+ animation:border 1.5s infinite alternate;
+}
+
+@keyframes border{
+ to{
+  box-shadow:inset 0 0 35px red;
+  border-color:#ff7777;
+ }
+}
+
+body:after{
+ content:"";
+ position:fixed;
+ inset:-100%;
+ pointer-events:none;
+ z-index:-1;
+ background:repeating-linear-gradient(
+  45deg,
+  transparent 0 70px,
+  rgba(255,0,0,.12) 72px,
+  transparent 75px
+ );
+ animation:move 7s linear infinite;
+}
+
+@keyframes move{
+ to{transform:translate(100px,100px)}
+}
+
+header{
+ text-align:center;
+ padding:25px 10px;
+ color:red;
+ font-size:28px;
+ font-weight:900;
+ text-shadow:0 0 10px red,0 0 30px red;
+}
+
+.page{
+ max-width:500px;
+ margin:auto;
+ padding:15px;
+}
+
+.panel{
+ background:#100505;
+ border:1px solid red;
+ border-radius:15px;
+ padding:22px;
+ margin:18px 0;
+ box-shadow:0 0 15px red;
+ animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+ to{box-shadow:0 0 25px red}
+}
+
+h2{
+ text-align:center;
+ color:#ff3030;
+ margin-bottom:20px;
+}
+
+select{
+ width:100%;
+ padding:15px;
+ margin:9px 0;
+ background:#080808;
+ color:white;
+ border:1px solid red;
+ border-radius:9px;
+ font-size:15px;
+}
+
+button{
+ width:100%;
+ padding:15px;
+ margin-top:12px;
+ background:linear-gradient(90deg,#850000,red,#850000);
+ border:1px solid #ff5555;
+ color:white;
+ font-size:17px;
+ font-weight:bold;
+ border-radius:10px;
+ cursor:pointer;
+ box-shadow:0 0 15px red;
+}
+
+button:active{
+ transform:scale(.97);
+}
+
+.hidden{display:none!important}
+
+.welcome{
+ position:fixed;
+ inset:0;
+ z-index:20;
+ background:#050000;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ align-items:center;
+ text-align:center;
+}
+
+.welcome h1{
+ color:red;
+ font-size:30px;
+ text-shadow:0 0 25px red;
+ animation:welcome 1s infinite alternate;
+}
+
+@keyframes welcome{
+ to{transform:scale(1.06)}
+}
+
+.value{
+ display:flex;
+ justify-content:space-between;
+ padding:12px 5px;
+ border-bottom:1px solid #5c1111;
+}
+
+.value b{color:#ff3333}
+
+.small{
+ text-align:center;
+ color:#ff7777;
+ font-size:12px;
+ margin-top:15px;
+}
+
+.note{
+ color:#aaa;
+ font-size:11px;
+ text-align:center;
+ margin-top:12px;
+ line-height:1.5;
+}
+</style>
+</head>
+
+<body>
+
+<!-- AUTOMATIC WELCOME SCREEN -->
+<div class="welcome" id="welcome">
+ <h1>🔥 FLAXO SENSI WORLD 🔥</h1>
+ <p style="margin-top:20px">
+ WELCOME TO FLAXO SENSI WORLD
+ </p>
+ <p style="color:red;margin-top:12px">
+ LOADING...
+ </p>
+</div>
+
+<header>🔥 FLAXO SENSI 🔥</header>
+
+<div class="page">
+
+<!-- HOME -->
+<section class="panel" id="start">
+ <h2>WELCOME GAMER</h2>
+ <p style="text-align:center">
+ YOUR GAMING SENSITIVITY WORLD
+ </p>
+ <button onclick="openForm()">
+ SENSITIVITY GENERATE
+ </button>
+</section>
+
+<!-- FORM -->
+<section class="panel hidden" id="form">
+
+ <h2>📱 MOBILE DETAILS</h2>
+
+ <select id="brand">
+  <option value="">SELECT MOBILE BRAND</option>
+  <option>Vivo</option>
+  <option>OPPO</option>
+  <option>Realme</option>
+  <option>Redmi / Xiaomi</option>
+  <option>Samsung</option>
+  <option>iQOO</option>
+  <option>OnePlus</option>
+  <option>Motorola</option>
+  <option>Infinix</option>
+  <option>Tecno</option>
+  <option>POCO</option>
+  <option>iPhone</option>
+  <option>Nothing</option>
+  <option>Lava</option>
+  <option>ASUS</option>
+  <option>Google Pixel</option>
+ </select>
+
+ <select id="ram">
+  <option value="">SELECT RAM</option>
+  <option>2GB</option>
+  <option>3GB</option>
+  <option>4GB</option>
+  <option>6GB</option>
+  <option>8GB</option>
+  <option>12GB</option>
+  <option>16GB</option>
+ </select>
+
+ <select id="storage">
+  <option value="">SELECT STORAGE</option>
+  <option>32GB</option>
+  <option>64GB</option>
+  <option>128GB</option>
+  <option>256GB</option>
+  <option>512GB</option>
+  <option>1TB</option>
+ </select>
+
+ <h2 style="margin-top:20px">🎮 SELECT GAME</h2>
+
+ <select id="game">
+  <option value="">CHOOSE GAME</option>
+  <option>FREE FIRE</option>
+  <option>FREE FIRE MAX</option>
+  <option>FREE FIRE INDIA</option>
+ </select>
+
+ <button onclick="generate()">
+ GENERATE SENSITIVITY 🔥
+ </button>
+
+ <button onclick="goHome()">
+ BACK
+ </button>
+
+</section>
+
+<!-- RESULT -->
+<section class="panel hidden" id="result">
+
+ <h2>🔥 YOUR SENSITIVITY</h2>
+
+ <p id="deviceInfo" class="small"></p>
+
+ <div id="settings"></div>
+
+ <button onclick="copySettings()">
+ 📋 COPY SETTINGS
+ </button>
+
+ <button onclick="resetAll()">
+ RESET
+ </button>
+
+ <p class="small">FLAXO SENSI WORLD</p>
+
+</section>
+
+</div>
+
+<script>
+
+// WELCOME SCREEN: EXACTLY 2 SECONDS
+setTimeout(()=>{
+ document.getElementById("welcome").style.display="none";
+},2000);
+
+
+// HOME TO FORM
+function openForm(){
+ document.getElementById("start").classList.add("hidden");
+ document.getElementById("form").classList.remove("hidden");
+}
+
+
+// BRAND-WISE STARTING VALUES
+const brandSettings={
+
+ "Vivo":[180,170,160,145,100,150],
+
+ "OPPO":[185,172,158,142,105,155],
+
+ "Realme":[178,168,155,140,98,148],
+
+ "Redmi / Xiaomi":[182,174,162,148,108,152],
+
+ "Samsung":[175,165,150,138,95,145],
+
+ "iQOO":[190,180,170,155,115,160],
+
+ "OnePlus":[188,178,168,152,112,158],
+
+ "Motorola":[176,166,154,139,97,147],
+
+ "Infinix":[184,173,163,149,106,153],
+
+ "Tecno":[179,169,157,143,101,149],
+
+ "POCO":[192,182,172,158,118,162],
+
+ "iPhone":[186,176,166,151,110,156],
+
+ "Nothing":[181,171,159,146,103,151],
+
+ "Lava":[172,162,149,135,92,142],
+
+ "ASUS":[194,184,174,160,120,165],
+
+ "Google Pixel":[183,175,164,150,107,154]
+
+};
+
+
+const settingNames=[
+ "General",
+ "Red Dot",
+ "2X Scope",
+ "4X Scope",
+ "Sniper Scope",
+ "Free Look"
+];
+
+
+// GENERATE SENSITIVITY
+function generate(){
+
+ let brand=document.getElementById("brand").value;
+ let ram=document.getElementById("ram").value;
+ let storage=document.getElementById("storage").value;
+ let game=document.getElementById("game").value;
+
+ if(!brand||!ram||!storage||!game){
+  alert("PLEASE SELECT ALL DETAILS!");
+  return;
+ }
+
+ let values=[...brandSettings[brand]];
+
+
+ // RAM ADJUSTMENT
+ const ramAdjust={
+  "2GB":-8,
+  "3GB":-6,
+  "4GB":-4,
+  "6GB":-2,
+  "8GB":0,
+  "12GB":2,
+  "16GB":3
+ };
+
+
+ // STORAGE ADJUSTMENT
+ const storageAdjust={
+  "32GB":-3,
+  "64GB":-2,
+  "128GB":0,
+  "256GB":1,
+  "512GB":2,
+  "1TB":3
+ };
+
+
+ // GAME ADJUSTMENT
+ const gameAdjust={
+  "FREE FIRE":0,
+  "FREE FIRE MAX":-2,
+  "FREE FIRE INDIA":1
+ };
+
+
+ let adjustment=
+  ramAdjust[ram]+
+  storageAdjust[storage]+
+  gameAdjust[game];
+
+
+ // APPLY ADJUSTMENT
+ values=values.map((value,index)=>{
+  let extra=index===4?0:adjustment;
+  return Math.max(0,Math.min(200,value+extra));
+ });
+
+
+ // SHOW RESULTS
+ let output="";
+
+ settingNames.forEach((name,index)=>{
+  output+=`
+   <div class="value">
+    <span>${name}</span>
+    <b>${values[index]}</b>
+   </div>
+  `;
+ });
+
+
+ document.getElementById("settings").innerHTML=output;
+
+ document.getElementById("deviceInfo").innerText=
+  brand+" | "+ram+" RAM | "+storage+" | "+game;
+
+ document.getElementById("form").classList.add("hidden");
+
+ document.getElementById("result").classList.remove("hidden");
+
+}
